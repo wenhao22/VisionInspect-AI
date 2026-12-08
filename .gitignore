@@ -1,0 +1,33 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Generated app data, indexes, and reports
+chroma_db/
+data/processed/
+reports/*
+!reports/.gitkeep
+
+# Model weights and checkpoints can be large or have separate licences
+models/*
+!models/.gitkeep
+*.pt
+*.onnx
+*.pth
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

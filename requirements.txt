@@ -1,0 +1,6 @@
+# Minimal Day 1 application and image-handling dependencies.
+numpy
+opencv-python
+pillow
+streamlit
+python-dotenv

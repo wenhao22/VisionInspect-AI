@@ -1,0 +1,1 @@
+"""Inspection-document retrieval functionality."""
