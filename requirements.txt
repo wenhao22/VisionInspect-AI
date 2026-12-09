@@ -1,6 +1,7 @@
 # Minimal Day 1 application and image-handling dependencies.
-numpy
-opencv-python
-pillow
-streamlit
-python-dotenv
+numpy # to store images as arrays (GRIDS OF PIXELS), allowing data to pass between libraries seamlessly
+opencv-python # for image pre-processing, reduce data size for easier handling
+pillow # for image manipulation
+streamlit # for web UI
+python-dotenv # config/secret key management
+ultralytics # runs YOLO computer vision models to detect
