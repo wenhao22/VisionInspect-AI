@@ -1,1 +1,1 @@
-"""Inspection-document retrieval functionality."""
+﻿"""Local character-knowledge RAG pipeline."""

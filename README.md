@@ -1,14 +1,17 @@
-# VisionInspect AI
+﻿# Anima-AI
 
-A learning project for a visual inspection assistant that combines computer vision, inspection guidance retrieval, and a tool-using LLM. The vision model will report detections; deterministic application code will handle preliminary severity and status; retrieved documents will provide supporting guidance. An LLM will explain evidence without making unsupported inspection decisions.
+An unofficial educational prototype that combines live computer-vision perception with agentic RAG over a concise Olaf/Frozen knowledge base. It retrieves sourced notes, lets an OpenAI model select controlled tools, and will later connect perception and validated behavior to a movement simulation.
 
 ## Current status
 
-This repository currently contains the Day 1 project skeleton. The inference, retrieval, and agent components will be added incrementally as the project progresses. No model results or evaluation metrics are claimed yet.
+- OpenCV image preprocessing and still-image YOLO inference have been run.
+- Annotated-image and webcam detection code are present; confirm them on your computer before relying on those flows.
+- Source-linked character knowledge documents, a local RAG indexer/retriever, and an OpenAI tool-calling agent are implemented. Build and query the index before launching the agent.
+- The prototype is unofficial and is not affiliated with Disney. Knowledge files use short summaries in original wording rather than scripts or songs.
 
 ## Setup
 
-Requires Python 3.10 or later.
+Use Python 3.10 or later. From the repository folder:
 
 ```powershell
 python -m venv .venv
@@ -17,42 +20,47 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-If PowerShell blocks virtual environment activation, run the app with the environment's executable directly:
+The first RAG index build downloads the local Sentence Transformers model. OpenAI chat uses API credits; set up an API key only when you are ready to make model calls. Never commit `.env` or paste an API key into source code.
+
+## Build and query the local RAG index
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app/main.py
+python -m rag.index_documents
+python -m rag.query "How can Olaf enjoy summer?"
 ```
 
-## Run
+The index is written to `data/processed/character_index.npz`, which is ignored by Git. Retrieval runs locally and returns source filenames and headings. The similarity cutoff is an initial heuristic; tune it with evaluation examples before treating it as a reliable abstention boundary.
+
+## Run the OpenAI agent
+
+Copy `.env.example` to `.env`, then edit `.env` and enter your own API key. Keep the `.env` file private; it is ignored by Git.
 
 ```powershell
-streamlit run app/main.py
+Copy-Item .env.example .env
+python -m agent.chat
 ```
 
-The initial UI is a placeholder. Image upload and inspection functionality will be introduced in later project stages.
+Ask questions about Olaf, the Frozen world, or Anima-AI. Type `/exit` to quit. The agent can call three local tools: retrieve character knowledge, list covered topics, and read documented system capabilities. It reports the source files returned by those tools. The current chat sends the user's question and any retrieved passages to OpenAI; the local embedding model is not an API call.
 
-## Try the OpenCV preprocessing step
+## Live YOLO webcam
 
-Place a supported image in `data/sample_images/`, then run:
+After installing the dependencies, run:
 
 ```powershell
-python -m computer_vision.preprocessing data/sample_images/your_image.jpg --output data/processed/your_image_gray.png
+python -m computer_vision.live_detection --camera 0
 ```
 
-The script prints the image dimensions, NumPy array shape, data type, and OpenCV channel order, then saves a grayscale preview. Generated previews under `data/processed/` are ignored by Git.
+Press `q` or `Esc` in the video window to stop. Camera access and detection quality depend on the local device and the model's supported classes.
 
 ## Repository map
 
-- `app/` — Streamlit user interface.
-- `computer_vision/` — image processing, detection, and CV evaluation.
-- `rag/` — inspection document loading, indexing, and retrieval.
-- `agent/` — tool definitions and orchestration.
-- `evaluation/` — repeatable component and workflow evaluations.
-- `data/` — project documents and sample inputs; do not commit restricted or unlicensed data.
-- `models/` — model weights, which are ignored by Git.
-- `reports/` — generated inspection reports, ignored by Git.
-- `docs/` — design notes and architecture.
-- `PROJECT_PLAN.md` — the 30-day build plan.
+- `app/` — Streamlit interface.
+- `computer_vision/` — image preprocessing, YOLO inference, and visualization.
+- `rag/` — Markdown loading, chunking, local embeddings, vector index, and retrieval.
+- `agent/` — OpenAI Responses API tool loop and validated local tools.
+- `data/character_knowledge/` — source-linked Olaf, world, and system notes.
+- `data/processed/` — generated local index and previews; ignored by Git.
+- `evaluation/` — planned RAG, agent, vision, and behavior evaluation.
+- `docs/architecture.md` — component boundaries.
+- `PROJECT_PLAN.md` — roadmap and current project scope.
 - `LEARNING_NOTES.md` — daily learning log.
-
-See [docs/architecture.md](docs/architecture.md) for the initial component boundaries and [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged roadmap.
